@@ -5670,7 +5670,11 @@ Gracias ",3,No los conocía.,Una vez a la semana,Mousse Crujiente Estilo Dubái,
 
           rowGroups.forEach((grp, colPos) => {
             const gIdx = rowIdx + colPos;
-            const color = (mode === 'role' && /^indecis[oa]s?\b/i.test(grp.name)) ? 'var(--neutral-data)' : DATA.palette[gIdx % DATA.palette.length];
+            const roleColor = mode !== 'role' ? null
+              : /^compradores potenciales/i.test(grp.name) ? 'var(--vermilion)'
+              : /^no compradores/i.test(grp.name) ? 'var(--violet)'
+              : /^(indecis[oa]s?|sin respuesta)/i.test(grp.name) ? 'var(--neutral-data)' : null;
+            const color = roleColor || DATA.palette[gIdx % DATA.palette.length];
             const baseX = twoCol ? colPos * (blockW + colGap) : 0;
             const share = fmt((grp.count / Math.max(1, total)) * 100, 1);
             const approxCount = grp.count;
